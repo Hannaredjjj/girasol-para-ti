@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8c62d">
+  <title>Girasol para ti</title>
+  <style>
+    :root { --sky: #f8fbff; --gold: #f7c948; --brown: #6b4423; --green: #4d7c3a; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      overflow: hidden; font-family: Georgia, "Times New Roman", serif;
+      color: #4b351f; background: linear-gradient(160deg, #fff 0%, #fff8dc 100%);
+    }
+    .card { text-align: center; padding: 2rem; animation: appear 1.2s ease-out both; }
+    .flower { position: relative; width: 260px; height: 260px; margin: 0 auto 1.5rem; animation: sway 5s ease-in-out infinite; }
+    .petals { position: absolute; inset: 0; }
+    .petal {
+      position: absolute; left: 105px; top: 8px; width: 50px; height: 120px;
+      border-radius: 50% 50% 48% 48%; background: linear-gradient(145deg, #ffe27a, #efad13);
+      transform-origin: 25px 122px; box-shadow: inset 0 -8px 12px rgba(184, 116, 5, .12);
+    }
+    .petal:nth-child(1) { transform: rotate(0deg); }
+    .petal:nth-child(2) { transform: rotate(45deg); }
+    .petal:nth-child(3) { transform: rotate(90deg); }
+    .petal:nth-child(4) { transform: rotate(135deg); }
+    .petal:nth-child(5) { transform: rotate(180deg); }
+    .petal:nth-child(6) { transform: rotate(225deg); }
+    .petal:nth-child(7) { transform: rotate(270deg); }
+    .petal:nth-child(8) { transform: rotate(315deg); }
+    .center {
+      position: absolute; left: 73px; top: 73px; width: 114px; height: 114px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #9a6840 0 8%, #75471f 9% 20%, #5b3517 21% 100%);
+      box-shadow: 0 6px 18px rgba(91, 53, 23, .25), inset 0 0 18px rgba(255, 219, 120, .16);
+      z-index: 2;
+    }
+    .center::after {
+      content: ""; position: absolute; inset: 16px; border-radius: 50%; opacity: .6;
+      background-image: radial-gradient(circle, #d4aa64 1.5px, transparent 1.8px);
+      background-size: 12px 12px;
+    }
+    h1 { margin: 0 0 .35rem; font-size: clamp(2.2rem, 7vw, 4.2rem); color: #79501f; }
+    p { margin: 0; font-size: clamp(1rem, 3vw, 1.25rem); font-style: italic; }
+    @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+    @keyframes appear { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="flower" role="img" aria-label="Girasol amarillo">
+      <div class="petals">
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+        <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+      </div>
+      <div class="center"></div>
+    </div>
+    <h1>Para ti</h1>
+    <p>Un pequeño girasol hecho con amor.</p>
+  </main>
+</body>
+</html>
